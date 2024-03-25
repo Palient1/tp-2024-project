@@ -1,8 +1,7 @@
 #include <SFML/Graphics.hpp>
 #include "../include/Animator.h"
 #include "../include/TileMap.h"
-#include "../include/Entity.h"
-#include "../include/EntityMovement.h"
+#include "../include/Utils.h"
 
 
 // Tiles set
@@ -27,17 +26,16 @@ int main() {
   sf::Time sfTime;
   float time;
 
-    // Creates hero
+  SetAnimations();
+
+  // Creates hero
   Entity hero;
   bool isRunning = false;
   if (!hero.SetImage("HeroMovement.png")) {
     return -1;
   }
-  sf::Vector2f heroSize = sf::Vector2f(16, 16);
-  hero.GetSprite().setPosition(100, 100);
-  hero.GetSprite().setOrigin(heroSize.x / 2, heroSize.y / 2);
-  Animator heroAnim = Animator(hero);
-  SetEntityAnimations(heroAnim, heroSize);
+  SetInitialPosition(hero);
+  Animator heroAnim = Animator(hero, allAnimations);
 
   // Creates barrier
   Barrier barrier;

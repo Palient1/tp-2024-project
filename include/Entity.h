@@ -15,7 +15,7 @@ public:
 
     Entity() : image(), texture(), sprite(), direction(true) {}
 
-    bool SetImage(sf::String imageName);
+    bool SetImage(const sf::String& imageName);
 
     sf::Texture& GetTexture();
     sf::Sprite& GetSprite();

@@ -1,11 +1,11 @@
+#include <utility>
+
 #include "../include/Animator.h"
 
 // PRIVATE METHODS
 
 Animation* Animator::FindAnimation(const AnimationName nameToFind) {
-
-  for (auto it = animations.begin(); it != animations.end(); ++it)
-  {
+  for (auto it = animations.begin(); it != animations.end(); ++it) {
     if (it->name == nameToFind) {
       return &*it;
     }
@@ -16,14 +16,11 @@ Animation* Animator::FindAnimation(const AnimationName nameToFind) {
 
 // Switches current animation via Animation*
 void Animator::SwitchAnimation(Animation* animation) {
-  if (animation != nullptr)
-  {
     if (currentAnimation == animation) {
       return;
     }
     entity.GetTexture().loadFromFile("textures/" + animation->textureName);
     entity.GetSprite().setTexture(entity.GetTexture());
-  }
 
   // If previous animation != animation then resets timer
   currentAnimation = animation;
@@ -33,21 +30,10 @@ void Animator::SwitchAnimation(Animation* animation) {
 
 // CONSTRUCTOR
 
-Animator::Animator(Entity& entity) : currentAnimation(nullptr), entity(entity) {}
+Animator::Animator(Entity& entity, std::list<Animation> animations) : currentAnimation(nullptr), entity(entity),
+                                                                       animations(std::move(animations)) {};
 
 // PUBLIC METHODS
-
-Animation& Animator::CreateAnimation(const AnimationName& name, const sf::String& textureName,
-                                     const sf::Time& duration, bool looping) {
-  animations.emplace_back(name, textureName, duration, looping);
-
-  // Checks if there wasn't any animations before and switches to it that case
-  if (currentAnimation == nullptr) {
-    SwitchAnimation(&animations.back());
-  }
-
-  return animations.back();
-}
 
 // Switches current animation via AnimationName
 void Animator::SwitchAnimation(AnimationName name) {
@@ -64,7 +50,6 @@ void Animator::restart() {
 
 // Counts number of current frame and sets corresponding rectangle
 void Animator::Update(sf::Time const& dt) {
-
   if (currentAnimation == nullptr) {
     return;
   }

@@ -1,4 +1,13 @@
-#include "../include/EntityMovement.h"
+#include "../include/Utils.h"
+
+sf::Vector2f heroSize = sf::Vector2f(16, 16);
+std::list<Animation> allAnimations;
+
+
+void SetInitialPosition(Entity& entity) {
+  entity.GetSprite().setPosition(100, 100);
+  entity.GetSprite().setOrigin(heroSize.x / 2, heroSize.y / 2);
+}
 
 void Move(Entity& entity, sf::Vector2f coordinates) {
   entity.GetSprite().move(coordinates.x, coordinates.y);
@@ -54,11 +63,11 @@ void HandleMovement(Entity& entity, bool& isRunning, float& time) {
   }
 }
 
-void SetEntityAnimations(Animator& animator, sf::Vector2f& entitySize) {
-
-  Animation& idleAnim = animator.CreateAnimation(AnimationName::Idle, "HeroMovement.png", sf::milliseconds(750), true);
-  Animation& runAnim = animator.CreateAnimation(AnimationName::Run, "HeroMovement.png", sf::milliseconds(500), true);
-  idleAnim.AddFrames(sf::Vector2f(0, 0), entitySize, 6, 1);
-  runAnim.AddFrames(sf::Vector2f(0, 16), entitySize, 6, 1);
-
+void SetAnimations() {
+  allAnimations.emplace_back(AnimationName::Idle, "HeroMovement.png", sf::milliseconds(750), true);
+  allAnimations.emplace_back(AnimationName::Run, "HeroMovement.png", sf::milliseconds(500), true);
+  auto it = allAnimations.begin();
+  it->AddFrames(sf::Vector2f(0, 0), heroSize, 6, 1);
+  std::advance(it, 1);
+  it->AddFrames(sf::Vector2f(0, 16), heroSize, 6, 1);
 }

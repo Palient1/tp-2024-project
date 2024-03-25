@@ -6,7 +6,7 @@
 
 // PUBLIC METHODS
 
-bool Entity::SetImage(sf::String imageName) {
+bool Entity::SetImage(const sf::String& imageName) {
 
   if (!image.loadFromFile("textures/" + imageName)) {
     return false;

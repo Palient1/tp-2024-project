@@ -3,10 +3,10 @@
 #define MAGICTORIO_ANIMATIONNAME_H
 
 enum class AnimationName {
-    Null,
+  Null,
 
-    Run,
-    Idle
+  Run,
+  Idle
 };
 
 #endif //MAGICTORIO_ANIMATIONNAME_H

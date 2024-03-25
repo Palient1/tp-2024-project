@@ -21,8 +21,6 @@ add_executable(Magictorio
         src/Barrier.cpp
         include/Entity.h
         src/Entity.cpp
-        include/EntityMovement.h
-        src/EntityMovement.cpp
 #        include/Inventory.h
 #        src/Inventory.cpp
         include/Item.h
@@ -30,6 +28,8 @@ add_executable(Magictorio
         include/ItemName.h
         include/TileMap.h
         src/TileMap.cpp
+        src/Utils.cpp
+        include/Utils.h
         src/main.cpp)
 
 file(COPY textures DESTINATION ${CMAKE_BINARY_DIR})
