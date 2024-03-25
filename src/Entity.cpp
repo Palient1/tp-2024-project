@@ -26,7 +26,3 @@ sf::Sprite& Entity::GetSprite() {
 bool& Entity::GetDirection() {
   return direction;
 }
-
-
-
-// CONSTRUCTOR

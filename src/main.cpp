@@ -36,7 +36,7 @@ int main() {
   sf::Vector2f heroSize = sf::Vector2f(16, 16);
   hero.GetSprite().setPosition(100, 100);
   hero.GetSprite().setOrigin(heroSize.x / 2, heroSize.y / 2);
-  Animator heroAnim = Animator(hero.GetSprite(), hero.GetTexture());
+  Animator heroAnim = Animator(hero);
   SetEntityAnimations(heroAnim, heroSize);
 
   // Creates barrier

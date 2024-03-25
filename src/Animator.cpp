@@ -14,18 +14,31 @@ Animation* Animator::FindAnimation(const AnimationName nameToFind) {
   return nullptr;
 }
 
+// Switches current animation via Animation*
+void Animator::SwitchAnimation(Animation* animation) {
+  if (animation != nullptr)
+  {
+    if (currentAnimation == animation) {
+      return;
+    }
+    entity.GetTexture().loadFromFile("textures/" + animation->textureName);
+    entity.GetSprite().setTexture(entity.GetTexture());
+  }
+
+  // If previous animation != animation then resets timer
+  currentAnimation = animation;
+  currentTime = sf::Time::Zero;
+}
+
 
 // CONSTRUCTOR
 
-Animator::Animator(sf::Sprite& sprite, sf::Texture& texture) : currentAnimation(nullptr),
-                                                               sprite(sprite), texture(texture) {}
-
+Animator::Animator(Entity& entity) : currentAnimation(nullptr), entity(entity) {}
 
 // PUBLIC METHODS
 
 Animation& Animator::CreateAnimation(const AnimationName& name, const sf::String& textureName,
                                      const sf::Time& duration, bool looping) {
-
   animations.emplace_back(name, textureName, duration, looping);
 
   // Checks if there wasn't any animations before and switches to it that case
@@ -36,60 +49,30 @@ Animation& Animator::CreateAnimation(const AnimationName& name, const sf::String
   return animations.back();
 }
 
-void Animator::SwitchAnimation(Animation* animation) {
-
-  if (animation != nullptr)
-  {
-    if (currentAnimation == animation) {
-      return;
-    }
-
-    texture.loadFromFile("textures/" + animation->textureName);
-    sprite.setTexture(texture);
-  }
-
-
-
-  // If previous animation != animation then resets timer
-  currentAnimation = animation;
-  currentTime = sf::Time::Zero;
-}
-
-bool Animator::SwitchAnimation(AnimationName name) {
-
+// Switches current animation via AnimationName
+void Animator::SwitchAnimation(AnimationName name) {
   Animation* animation = FindAnimation(name);
-  if (animation != nullptr)
-  {
+  if (animation != nullptr) {
     SwitchAnimation(animation);
-    return true;
   }
-  return false;
 }
 
-AnimationName Animator::GetCurrentAnimationName() const {
-
-  if (currentAnimation != nullptr) {
-    return currentAnimation->name;
-  }
-  return AnimationName::Null;
-}
-
+// Restarts current animation
 void Animator::restart() {
-
   currentTime = sf::Time::Zero;
-  endAnim = false;
 }
 
-void Animator::Update(sf::Time const& dt)
-{
+// Counts number of current frame and sets corresponding rectangle
+void Animator::Update(sf::Time const& dt) {
+
   if (currentAnimation == nullptr) {
     return;
   }
 
   currentTime += dt;
   float scaledTime = (currentTime.asSeconds() / currentAnimation->duration.asSeconds());
-  uint8_t numFrames = static_cast<uint8_t>(currentAnimation->frames.size());
-  uint8_t currentFrame = static_cast<uint8_t>(scaledTime * numFrames);
+  auto numFrames = static_cast<uint8_t>(currentAnimation->frames.size());
+  auto currentFrame = static_cast<uint8_t>(scaledTime * numFrames);
 
   if (currentAnimation->looping) {
     currentFrame %= numFrames;
@@ -97,9 +80,8 @@ void Animator::Update(sf::Time const& dt)
   else {
     if (currentFrame >= numFrames) {
       currentFrame = numFrames - 1;
-      endAnim = true;
     }
   }
 
-  sprite.setTextureRect(currentAnimation->frames[currentFrame]);
+  entity.GetSprite().setTextureRect(currentAnimation->frames[currentFrame]);
 }
