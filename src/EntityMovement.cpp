@@ -1,56 +1,74 @@
-#include "../include/EntityMovement.h"
+#include "../include/Utils.h"
+#include <iostream>
 
-void Move(Entity& entity, sf::Vector2f coordinates) {
-  entity.GetSprite().move(coordinates.x, coordinates.y);
+sf::Vector2f heroSize = sf::Vector2f(16, 16);
+std::list<Animation> allAnimations;
+
+void SetInitialPosition(Entity& entity) {
+  entity.sprite.setPosition(110, 140);
+  entity.sprite.setOrigin(heroSize.x / 2, heroSize.y / 2);
 }
 
-void Mirror(Entity& entity, bool direction) {
-
-  if (direction == entity.GetDirection()) {
-    return;
-  }
-  entity.GetSprite().scale(-1.f, 1.f);
-  entity.GetDirection() = direction;
-}
-
-void HandleEvents(sf::Event& event, bool& isRunning, sf::RenderWindow& window) {
+void HandleEvents(sf::Event& event, MovementAnalyzer& moveA, bool& isRunning,
+                  sf::RenderWindow& window, Storage& storage) {
   if (event.type == sf::Event::Closed) {
     window.close();
   }
+
+  // INVENTORY
+  if (event.type == sf::Event::KeyPressed && event.key.code == sf::Keyboard::E) {
+    storage.ChangeVisibility();
+  }
+  if (event.type == sf::Event::KeyPressed && event.key.code == sf::Keyboard::I) {
+    storage.AddItem(ItemName::IronOre, 1);
+    std::cout << ' ';
+  }
+  if (event.type == sf::Event::KeyPressed && event.key.code == sf::Keyboard::L) {
+    storage.AddItem(ItemName::Wood, 1);
+  }
+
+  // HERO MOVEMENT
   if (event.type == sf::Event::KeyReleased && event.key.code == sf::Keyboard::A) {
     isRunning = false;
+    moveA.ResetX();
   }
   if (event.type == sf::Event::KeyReleased && event.key.code == sf::Keyboard::D) {
     isRunning = false;
+    moveA.ResetX();
   }
   if (event.type == sf::Event::KeyReleased && event.key.code == sf::Keyboard::W) {
     isRunning = false;
+    moveA.ResetY();
   }
   if (event.type == sf::Event::KeyReleased && event.key.code == sf::Keyboard::S) {
     isRunning = false;
+    moveA.ResetY();
   }
 }
 
 
-void HandleMovement(Entity& entity, bool& isRunning, float& time) {
+void HandleMovement(MovementAnalyzer& moveA, bool& isRunning, const float& time,
+                    MapInteraction& mapI, const TileMap& map) {
 
   if (sf::Keyboard::isKeyPressed(sf::Keyboard::A)) {
     isRunning = true;
-    Mirror(entity, false);
-    Move(entity, sf::Vector2f (-1.f * time, 0.f));
+    moveA.Move({-1.f, 0.f}, time);
+    mapI.Update(moveA, map);
   }
   if (sf::Keyboard::isKeyPressed(sf::Keyboard::D)) {
     isRunning = true;
-    Mirror(entity, true);
-    Move(entity, sf::Vector2f (1.f * time, 0.f));
+    moveA.Move({1.f, 0.f}, time);
+    mapI.Update(moveA, map);
   }
   if (sf::Keyboard::isKeyPressed(sf::Keyboard::W)) {
     isRunning = true;
-    Move(entity, sf::Vector2f (0.f, -0.7f * time));
+    moveA.Move({0.f, -0.7f}, time);
+    mapI.Update(moveA, map);
   }
   if (sf::Keyboard::isKeyPressed(sf::Keyboard::S)) {
     isRunning = true;
-    Move(entity, sf::Vector2f (0.f, 0.7f * time));
+    moveA.Move({0.f, 0.7f}, time);
+    mapI.Update(moveA, map);
   }
 }
 

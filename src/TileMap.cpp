@@ -13,8 +13,11 @@ void TileMap::draw(sf::RenderTarget& target, sf::RenderStates states) const {
 
 // PUBLIC METHODS
 
-bool TileMap::load(const sf::String& textureName, sf::Vector2u tileSize, const uint8_t* tiles,
+const sf::Vector2i& TileMap::GetMapSize() const { return mapSize; }
+
+bool TileMap::load(const sf::String& textureName, const uint8_t* tiles,
                    uint16_t width, uint16_t height, Barrier& barrier) {
+  mapSize = {width, height};
 
   // Load the texture
   if (!tilesTexture.loadFromFile("textures/" + textureName))
@@ -31,6 +34,7 @@ bool TileMap::load(const sf::String& textureName, sf::Vector2u tileSize, const u
       // Current tile number
       int tileNumber = tiles[i + j * width];
 
+      // If tile number is banned, creates barrier on it
       for (uint8_t element : bannedTiles) {
         if (tileNumber == element) {
           barrier.LoadVertices(tileSize, i, j);

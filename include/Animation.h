@@ -4,6 +4,12 @@
 #include "AnimationName.h"
 #include <SFML/Graphics.hpp>
 
+enum class AnimationName {
+    Null,
+    Run,
+    Idle
+};
+
 struct Animation {
     const sf::Vector2f frameGap = sf::Vector2f(144, 16);
     AnimationName name;

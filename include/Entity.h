@@ -4,21 +4,19 @@
 #include <SFML/Graphics.hpp>
 
 class Entity {
-  sf::Image image;
   sf::Texture texture;
   sf::Sprite sprite;
-  bool direction;
+
+  friend class Animator;
+  friend class MapInteraction;
+  friend class MovementAnalyzer;
+  friend void SetInitialPosition(Entity& entity);
 
 public:
+    Entity() : texture(), sprite() {}
 
-    Entity() : image(), texture(), sprite(), direction(true) {}
-
-    bool SetImage(sf::String imageName);
-
-
-    sf::Texture& GetTexture();
-    sf::Sprite& GetSprite();
-    bool& GetDirection();
+    bool SetTexture(const sf::String& imageName);
+    sf::Sprite GetSprite() const;
 };
 
 

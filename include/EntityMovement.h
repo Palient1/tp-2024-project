@@ -2,18 +2,23 @@
 #ifndef MAGICTORIO_HEROMOVEMENT_H
 #define MAGICTORIO_HEROMOVEMENT_H
 #include <SFML/Graphics.hpp>
-#include "../include/Entity.h"
-#include "../include/Animator.h"
+#include "Entity.h"
+#include "Animator.h"
+#include "MapInteraction.h"
+#include "MovementAnalyzer.h"
+#include "Storage.h"
+#include <list>
 
-void Move(Entity& entity, sf::Vector2f coordinates);
+extern std::list<Animation> allAnimations;
+extern sf::Vector2f heroSize;
 
-// If direction == 0, then entity looks left. Else looks right
-void Mirror(Entity& entity, bool direction);
+void SetInitialPosition(Entity& entity);
 
-void HandleEvents(sf::Event& event, bool& isRunning, sf::RenderWindow& window);
+void HandleEvents(sf::Event& event, MovementAnalyzer& moveA, bool& isRunning,
+                  sf::RenderWindow& window, Storage& storage);
 
-void HandleMovement(Entity& entity, bool& isRunning, float& time);
+void HandleMovement(MovementAnalyzer& moveA, bool& isRunning, const float& time, MapInteraction& mapI, const TileMap& map);
 
 void SetEntityAnimations(Animator& animator, sf::Vector2f& entitySize);
 
-#endif //MAGICTORIO_HEROMOVEMENT_H
+#endif //MAGICTORIO_UTILS_H

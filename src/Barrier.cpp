@@ -1,6 +1,6 @@
 #include "../include/Barrier.h"
 
-std::vector<uint8_t> bannedTiles = {14, 15, 16, 17, 18, 19,20, 21, 22, 27, 28, 29, 30};
+std::vector<uint8_t> bannedTiles = {14, 15, 16, 17, 18, 19, 20, 21, 22, 27, 28, 29, 30};
 
 // PRIVATE METHODS
 

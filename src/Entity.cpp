@@ -6,27 +6,14 @@
 
 // PUBLIC METHODS
 
-bool Entity::SetImage(sf::String imageName) {
-
-  if (!image.loadFromFile("textures/" + imageName)) {
+bool Entity::SetTexture(const sf::String& textureName) {
+  if (!texture.loadFromFile("textures/" + textureName)) {
     return false;
   }
-  texture.loadFromImage(image);
   sprite.setTexture(texture);
   return true;
 }
 
-sf::Texture& Entity::GetTexture() {
-  return texture;
-}
-
-sf::Sprite& Entity::GetSprite() {
+sf::Sprite Entity::GetSprite() const {
   return sprite;
 }
-bool& Entity::GetDirection() {
-  return direction;
-}
-
-
-
-// CONSTRUCTOR

@@ -1,22 +1,9 @@
 #include <SFML/Graphics.hpp>
 #include "../include/Animator.h"
 #include "../include/TileMap.h"
-#include "../include/Entity.h"
-#include "../include/EntityMovement.h"
+#include "../include/Utils.h"
+#include "../include/Storage.h"
 
-
-// Tiles set
-const uint8_t level[] =
-        {
-                27, 21, 21, 21, 21, 21, 21, 21, 21, 28, 27, 21, 21, 28, 18, 18,
-                19, 23, 23, 23, 23, 23, 23, 24, 23, 20, 22, 25, 26, 20, 28, 18,
-                19, 23, 24, 26, 24, 23, 25, 24, 26, 26, 26, 26, 26, 26, 17, 18,
-                19, 23, 24, 24, 23, 26, 26, 26, 26, 14, 16, 23, 23, 24, 17, 18,
-                19, 23, 23, 0, 26, 26, 26, 23, 24, 17, 19, 23, 23, 25, 17, 18,
-                19, 24, 23, 25, 26, 24, 25, 25, 23, 17, 19, 23, 23, 23, 17, 18,
-                19, 23, 23, 24, 26, 23, 25, 23, 25, 17, 19, 23, 23, 23, 17, 18,
-                29, 15, 15, 15, 15, 15, 15, 15, 15, 30, 29, 15, 15, 15, 30, 18
-        };
 
 int main() {
   // Create the window
@@ -27,17 +14,32 @@ int main() {
   sf::Time sfTime;
   float time;
 
-    // Creates hero
+  SetAnimations();
+
+
+  Storage inventory("Inventory.png", sf::Vector2u(6, 4),
+                    sf::IntRect(0,0, 203, 137),
+                    sf::Vector2f(5, 142));
+
+
+
+  RenderObject tree1("Tree1.png", sf::IntRect(0, 0, 32, 64), sf::Vector2f(50, 80));
+  RenderObject tree2("Tree2.png", sf::IntRect(0, 0, 32, 64), sf::Vector2f(200, 200));
+  RenderObject tree3("Tree1.png", sf::IntRect(0, 0, 32, 64), sf::Vector2f(370, 150));
+
+  RenderObject ironOre1("IronOre1.png", sf::IntRect(0,0, 32, 32), sf::Vector2f(80, 100));
+  RenderObject ironOre2("IronOre2.png", sf::IntRect(0,0, 64, 64), sf::Vector2f(240, 70));
+
+  // Creates hero
   Entity hero;
+  MapInteraction heroMapI;
+  MovementAnalyzer heroMoveA(hero);
   bool isRunning = false;
-  if (!hero.SetImage("HeroMovement.png")) {
+  if (!hero.SetTexture("HeroMovement.png")) {
     return -1;
   }
-  sf::Vector2f heroSize = sf::Vector2f(16, 16);
-  hero.GetSprite().setPosition(100, 100);
-  hero.GetSprite().setOrigin(heroSize.x / 2, heroSize.y / 2);
-  Animator heroAnim = Animator(hero.GetSprite(), hero.GetTexture());
-  SetEntityAnimations(heroAnim, heroSize);
+  SetInitialPosition(hero);
+  Animator heroAnim = Animator(allAnimations);
 
   // Creates barrier
   Barrier barrier;
@@ -47,7 +49,7 @@ int main() {
 
   // Creates the map
   TileMap map;
-  if (!map.load("mainTiles.png", sf::Vector2u(32, 32), level, 16, 9, barrier))
+  if (!map.load("mainTiles.png", level, 16, 9, barrier))
     return -1;
 
   // Game loop
@@ -59,28 +61,35 @@ int main() {
     time /= 9;
 
     // Hero movement
-    HandleMovement(hero, isRunning, time);
+    HandleMovement(heroMoveA, isRunning, time, heroMapI, map);
 
     // Events
     sf::Event event;
     while (window.pollEvent(event))
     {
-      HandleEvents(event, isRunning, window);
+      HandleEvents(event, heroMoveA, isRunning, window, inventory);
     }
 
     if (isRunning) {
-      heroAnim.SwitchAnimation(AnimationName::Run);
+      heroAnim.SwitchAnimation(AnimationName::Run, hero);
     } else {
-      heroAnim.SwitchAnimation(AnimationName::Idle);
+      heroAnim.SwitchAnimation(AnimationName::Idle, hero);
     }
 
-    heroAnim.Update(sfTime);
+    heroAnim.Update(sfTime, hero);
 
     // draw the map
     window.clear();
     window.draw(map);
-    window.draw(barrier);
     window.draw(hero.GetSprite());
+    window.draw(tree1.GetSprite());
+    window.draw(tree2.GetSprite());
+    window.draw(tree3.GetSprite());
+    window.draw(ironOre1.GetSprite());
+    window.draw(ironOre2.GetSprite());
+    if (inventory.IsShown()) {
+      inventory.Draw(window);
+    }
     window.display();
   }
 
