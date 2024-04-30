@@ -2,6 +2,7 @@
 #ifndef MAGICTORIO_ANIMATOR_H
 #define MAGICTORIO_ANIMATOR_H
 #include "Animation.h"
+#include "Entity.h"
 #include <SFML/Graphics.hpp>
 #include <list>
 
