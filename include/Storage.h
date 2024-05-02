@@ -3,19 +3,21 @@
 #define MAGICTORIO_INVENTORY_H
 #include "StorageSlot.h"
 #include "RenderObject.h"
-#include <list>
+#include <deque>
 
 const sf::Vector2f storageHUDGap= {4, 4};
 const sf::Vector2f slotGap = {33, 33};
 
 class Storage : public RenderObject {
   sf::Vector2u storageSize;
-  std::list<StorageSlot> slots;
+  std::deque<StorageSlot> slots;
   bool isShown = false;
-  std::list<StorageSlot>::iterator currEmptySlot;
+  std::deque<StorageSlot>::iterator currEmptySlot;
 
   StorageSlot* FindSlot(const ItemName& name);
   sf::Vector2f GetSlotPosition(uint8_t slotNum);
+  void SetSlot(const ItemName& itemName, const uint16_t& amount, std::deque<StorageSlot>::iterator slot);
+  void ClearSlot(std::deque<StorageSlot>::iterator slot);
 
 public:
 
@@ -25,7 +27,7 @@ public:
   void ChangeVisibility() { isShown = !isShown; }
   bool IsShown() const { return isShown; }
 
-  void AddItem(ItemName itemName, uint16_t amount);
+  void AddItem(const ItemName& itemName, const uint16_t& amount);
 
   void Draw(sf::RenderWindow& window) const;
 

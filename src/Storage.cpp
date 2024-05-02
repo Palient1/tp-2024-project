@@ -40,9 +40,13 @@ Storage::Storage(const sf::String& textureName, const sf::Vector2u& storageSize,
 
 // PUBLIC METHODS
 
-void Storage::AddItem(ItemName itemName, uint16_t amount) {
+void Storage::AddItem(const ItemName& itemName, const uint16_t& amount) {
+
+  // Trys to find slot with such item in storage
   StorageSlot* slotToAdd = FindSlot(itemName);
   uint8_t newAmount = amount;
+
+  // If there is such item add newAmount to this slot. Works smart way
   if (slotToAdd != nullptr) {
     if (slotToAdd->amount + amount <= slotToAdd->maxAmount) {
       slotToAdd->amount += amount;
@@ -52,11 +56,22 @@ void Storage::AddItem(ItemName itemName, uint16_t amount) {
       slotToAdd->amount = slotToAdd->maxAmount;
     }
   }
-  StorageSlot temp(itemName, newAmount, currEmptySlot->item.GetSprite().getOrigin());
-  *currEmptySlot = temp;
-  currEmptySlot++;
+
+  // Fill current empty slot with newAmount of itemName. If there is no empty slots, does nothing
+  if (currEmptySlot != slots.end()) {
+    StorageSlot temp(itemName, newAmount, currEmptySlot->item.GetSprite().getOrigin());
+    *currEmptySlot = temp;
+    currEmptySlot++;
+  }
 }
 
+void Storage::SetSlot(const ItemName& itemName, const uint16_t& amount, std::deque<StorageSlot>::iterator slot) {
+
+}
+
+void Storage::ClearSlot(std::deque<StorageSlot>::iterator slot) {
+  return;
+}
 
 void Storage::Draw(sf::RenderWindow& window) const {
   window.draw(GetSprite());
