@@ -14,7 +14,8 @@ class Storage : public RenderObject {
   std::deque<StorageSlot>::iterator currEmptySlot;
   bool isShown = false;
 
-  StorageSlot* FindSlot(const ItemName& name);
+  StorageSlot* FindAnySlot(const ItemName& name);
+  StorageSlot* FindNotFullSlot(const ItemName& name);
   sf::Vector2f GetSlotPosition(uint8_t slotNum);
   void SetSlot(const ItemName& itemName, const uint16_t& amount, std::deque<StorageSlot>::iterator slot);
   void ClearSlot(std::deque<StorageSlot>::iterator slot);

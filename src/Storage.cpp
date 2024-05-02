@@ -8,10 +8,21 @@ std::unordered_map<ItemName, uint8_t> hashItemsMaxAmount = {
 
 // PRIVATE METHODS
 
-StorageSlot* Storage::FindSlot(const ItemName& name) {
+StorageSlot* Storage::FindAnySlot(const ItemName& name) {
   for (auto it = slots.begin(); it != slots.end(); ++it) {
     if (it->item.name == name) {
       return &*it;
+    }
+  }
+  return nullptr;
+}
+
+StorageSlot* Storage::FindNotFullSlot(const ItemName& name) {
+  for (auto it = slots.begin(); it != slots.end(); ++it) {
+    if (it->item.name == name) {
+      if (it->amount != it->maxAmount) {
+        return &*it;
+      }
     }
   }
   return nullptr;
@@ -51,13 +62,14 @@ Storage::Storage(const sf::String& textureName, const sf::Vector2u& storageSize,
 void Storage::AddItem(const ItemName& itemName, const uint16_t& amount) {
 
   // Trys to find slot with such item in storage
-  StorageSlot* slotToAdd = FindSlot(itemName);
+  StorageSlot* slotToAdd = FindNotFullSlot(itemName);
   uint8_t newAmount = amount;
 
   // If there is such item add newAmount to this slot. Works smart way
   if (slotToAdd != nullptr) {
     if (slotToAdd->amount + amount <= slotToAdd->maxAmount) {
       slotToAdd->amount += amount;
+      slotToAdd->textAmount.setString(std::to_string(slotToAdd->amount));
       return;
     } else {
       newAmount = slotToAdd->maxAmount - amount;
@@ -67,8 +79,7 @@ void Storage::AddItem(const ItemName& itemName, const uint16_t& amount) {
 
   // Fill current empty slot with newAmount of itemName. If there is no empty slots, does nothing
   if (currEmptySlot != slots.end()) {
-    StorageSlot temp(itemName, newAmount, currEmptySlot->item.GetSprite().getOrigin());
-    *currEmptySlot = temp;
+    *currEmptySlot = StorageSlot(itemName, newAmount, currEmptySlot->item.GetSprite().getOrigin());
     currEmptySlot++;
   }
 }
@@ -86,10 +97,11 @@ sf::Vector2f delta;
 void Storage::SetCoordinates(const sf::Vector2f& coordinates, const sf::Vector2f& moveSlots) {
   oldStorageCoordinates = sprite.getPosition();
   sprite.setPosition(coordinates);
-  delta = - oldStorageCoordinates + sprite.getPosition();
+  delta = sprite.getPosition() - oldStorageCoordinates;
 
   for (auto& slot : slots) {
     slot.item.sprite.move(delta);
+    slot.textAmount.move(delta);
   }
 
 }

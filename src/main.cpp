@@ -32,6 +32,8 @@ int main() {
   RenderObject playButton("PlayButton.png", sf::IntRect(0, 0, 642, 122), sf::Vector2f(639, 618));
   RenderObject test("ExitButton.png", sf::IntRect(0, 0, 642, 122), sf::Vector2f(639, 496));
 
+
+  // Menu loop
   bool playPressed = false;
   while (!playPressed && window.isOpen()) {
     // Events
@@ -97,9 +99,6 @@ int main() {
   if (!map.load("mainTiles.png", 31, 18, barrier))
     return -1;
 
-  // Start menu loop
-
-
 
   // Game loop
   while (window.isOpen()) {
@@ -138,6 +137,7 @@ int main() {
     if (inventory.IsShown()) {
       inventory.Draw(window);
     }
+    //window.draw(test_text);
     window.setView(camera);
     window.display();
   }

@@ -33,7 +33,6 @@ void HandleEvents(sf::Event& event, MovementAnalyzer& moveA, bool& isRunning,
   }
   if (event.type == sf::Event::KeyPressed && event.key.code == sf::Keyboard::I) {
     storage.AddItem(ItemName::IronOre, 1);
-    std::cout << ' ';
   }
   if (event.type == sf::Event::KeyPressed && event.key.code == sf::Keyboard::L) {
     storage.AddItem(ItemName::Wood, 1);
