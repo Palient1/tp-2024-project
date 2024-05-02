@@ -7,7 +7,7 @@ bool MapInteraction::isBlocked(MovementAnalyzer& moveA, const TileMap& map) {
                 floor(currCenterCoord.x / tileSize.x);
 
   for (auto element : bannedTiles) {
-    if (element == level[currentTile]) {
+    if (element == map.level[currentTile]) {
       switch (moveA.dx) {
         case Null: fixEntityCoord.x = currCenterCoord.x;
           break;
@@ -33,5 +33,6 @@ bool MapInteraction::isBlocked(MovementAnalyzer& moveA, const TileMap& map) {
 void MapInteraction::Update(MovementAnalyzer& moveA, const TileMap& map) {
   if (isBlocked(moveA, map)) {
     moveA.entity.sprite.setPosition(fixEntityCoord.x, fixEntityCoord.y);
+    moveA.camera.setCenter(fixEntityCoord.x, fixEntityCoord.y);
   }
 }

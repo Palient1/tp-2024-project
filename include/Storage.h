@@ -28,6 +28,8 @@ public:
   void AddItem(ItemName itemName, uint16_t amount);
 
   void Draw(sf::RenderWindow& window) const;
+
+  void SetCoordinates(const sf::Vector2f& coordinates, const sf::Vector2f& moveSlots);
 };
 
 

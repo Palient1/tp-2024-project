@@ -26,6 +26,7 @@ add_executable(
         src/RenderObject.cpp
         src/Storage.cpp
         src/StorageSlot.cpp
+        src/MapSamples.cpp
 )
 
 target_include_directories(

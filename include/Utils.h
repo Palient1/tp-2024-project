@@ -12,8 +12,10 @@
 extern std::list<Animation> allAnimations;
 extern sf::Vector2f heroSize;
 
-void SetInitialPosition(Entity& entity);
+void SetInitialPosition(MovementAnalyzer& entity, const sf::Vector2f& topLeftCoord);
 
+
+void HandleEventsBeforeGame(sf::Event& event, sf::RenderWindow& window, bool& playPressed, RenderObject& button);
 void HandleEvents(sf::Event& event, MovementAnalyzer& moveA, bool& isRunning,
                   sf::RenderWindow& window, Storage& storage);
 

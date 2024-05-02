@@ -15,8 +15,7 @@ void TileMap::draw(sf::RenderTarget& target, sf::RenderStates states) const {
 
 const sf::Vector2i& TileMap::GetMapSize() const { return mapSize; }
 
-bool TileMap::load(const sf::String& textureName, const uint8_t* tiles,
-                   uint16_t width, uint16_t height, Barrier& barrier) {
+bool TileMap::load(const sf::String& textureName, uint16_t width, uint16_t height, Barrier& barrier) {
   mapSize = {width, height};
 
   // Load the texture
@@ -32,7 +31,7 @@ bool TileMap::load(const sf::String& textureName, const uint8_t* tiles,
     for (unsigned int j = 0; j < height; ++j)
     {
       // Current tile number
-      int tileNumber = tiles[i + j * width];
+      int tileNumber = level[i + j * width];
 
       // If tile number is banned, creates barrier on it
       for (uint8_t element : bannedTiles) {
@@ -64,6 +63,10 @@ bool TileMap::load(const sf::String& textureName, const uint8_t* tiles,
       triangles[4].texCoords = sf::Vector2f((tu + 1) * tileSize.x, tv * tileSize.y);
       triangles[5].texCoords = sf::Vector2f((tu + 1) * tileSize.x, (tv + 1) * tileSize.y);
     }
+
+  //for (int i = 0; i < 434; ++i) {
+  //  level.push_back(mapSamples["defaultMap"][i].asInt());
+  //}
 
   return true;
 }

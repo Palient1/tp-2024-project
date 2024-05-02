@@ -9,14 +9,13 @@
 class MapInteraction {
   unsigned int currentTile;
   sf::Vector2f fixEntityCoord;
-  const float preventMoveTermY = 0.7;
-    const float preventMoveTermX = 0.9;
+  const float preventMoveTermY = 2;
+  const float preventMoveTermX = 2;
 
   bool isBlocked (MovementAnalyzer& moveA, const TileMap& map);
 
 public:
   void Update(MovementAnalyzer& moveA, const TileMap& map);
-
 };
 
 #endif //MAGICTORIO_MAPINTERACTION_H

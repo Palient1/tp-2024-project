@@ -4,9 +4,21 @@
 sf::Vector2f heroSize = sf::Vector2f(16, 16);
 std::list<Animation> allAnimations;
 
-void SetInitialPosition(Entity& entity) {
-  entity.sprite.setPosition(110, 140);
-  entity.sprite.setOrigin(heroSize.x / 2, heroSize.y / 2);
+void SetInitialPosition(MovementAnalyzer& moveA, const sf::Vector2f& topLeftCoord) {
+  //entity.GetSprite().setPosition(110 + topLeftCoord.x, 140 + topLeftCoord.y);
+  moveA.SetPosition(topLeftCoord + sf::Vector2f(110, 110));
+  moveA.SetOrigin(sf::Vector2f(heroSize.x / 2, heroSize.y / 2));
+}
+
+void HandleEventsBeforeGame(sf::Event& event, sf::RenderWindow& window, bool& playPressed, RenderObject& button) {
+  if (event.type == sf::Event::Closed) {
+    window.close();
+  }
+  if (sf::Mouse::isButtonPressed(sf::Mouse::Left) &&
+      sf::Mouse::getPosition().x >= 639 && sf::Mouse::getPosition().x <= 1281 &&
+      sf::Mouse::getPosition().y >= 618 && sf::Mouse::getPosition().y <= 740) {
+    playPressed = true;
+  }
 }
 
 void HandleEvents(sf::Event& event, MovementAnalyzer& moveA, bool& isRunning,

@@ -1,6 +1,7 @@
 #ifndef MAGICTORIO_MOVEMENTANALYER_H
 #define MAGICTORIO_MOVEMENTANALYER_H
 #include "Entity.h"
+#include "Storage.h"
 
 enum Direction {
     Null,
@@ -12,16 +13,21 @@ enum Direction {
 
 class MovementAnalyzer {
   Entity& entity;
+  sf::View& camera;
+  Storage& inventory;
+
   Direction dx = Right;
   Direction dy = Null;
 
   friend class MapInteraction;
 
 public:
-    explicit MovementAnalyzer(Entity& entity);
+    MovementAnalyzer(Entity& entity, sf::View& camera, Storage& inventory);
 
     void MirrorX(Direction newDX);
-    void Move(sf::Vector2f coordinates, float time);
+    void Move(const sf::Vector2f& coordinates, float time);
+    void SetPosition(const sf::Vector2f& coordinates);
+    void SetOrigin(const sf::Vector2f& coordinates);
     void ResetY() { dy = Null; }
     void ResetX() { dx = Null; }
 };

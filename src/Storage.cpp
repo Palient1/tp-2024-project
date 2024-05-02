@@ -64,3 +64,16 @@ void Storage::Draw(sf::RenderWindow& window) const {
     slot.Draw(window);
   }
 }
+
+sf::Vector2f oldStorageCoordinates;
+sf::Vector2f delta;
+void Storage::SetCoordinates(const sf::Vector2f& coordinates, const sf::Vector2f& moveSlots) {
+  oldStorageCoordinates = sprite.getPosition();
+  sprite.setPosition(coordinates);
+  delta = - oldStorageCoordinates + sprite.getPosition();
+
+  for (auto& slot : slots) {
+    slot.item.sprite.move(delta);
+  }
+
+}
