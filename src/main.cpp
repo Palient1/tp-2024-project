@@ -65,9 +65,7 @@ int main() {
 
   Storage inventory("Inventory.png", sf::Vector2u(6, 4),
                     sf::IntRect(0,0, 203, 137),
-                    topLeftCoord + sf::Vector2f(50, 50));
-
-
+                    topLeftCoord + sf::Vector2f(-170, 92));
 
   RenderObject tree1("Tree1.png", sf::IntRect(0, 0, 32, 64), topLeftCoord + sf::Vector2f(50, 80));
   RenderObject tree2("Tree2.png", sf::IntRect(0, 0, 32, 64), topLeftCoord + sf::Vector2f(200, 200));

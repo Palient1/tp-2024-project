@@ -9,8 +9,8 @@ protected:
   Item item;
 
   // Item's amount in slot and sf::Text for render
-  //sf::Font font;
-  //sf::Text textAmount;
+  sf::Font font;
+  sf::Text textAmount;
   uint8_t amount = 0;
   uint8_t maxAmount;
 

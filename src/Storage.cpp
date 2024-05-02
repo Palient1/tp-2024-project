@@ -25,6 +25,14 @@ sf::Vector2f Storage::GetSlotPosition(uint8_t slotNum) {
   return result;
 }
 
+void Storage::SetSlot(const ItemName& itemName, const uint16_t& amount, std::deque<StorageSlot>::iterator slot) {
+
+}
+
+void Storage::ClearSlot(std::deque<StorageSlot>::iterator slot) {
+  return;
+}
+
 
 // CONSTRUCTOR
 
@@ -65,13 +73,6 @@ void Storage::AddItem(const ItemName& itemName, const uint16_t& amount) {
   }
 }
 
-void Storage::SetSlot(const ItemName& itemName, const uint16_t& amount, std::deque<StorageSlot>::iterator slot) {
-
-}
-
-void Storage::ClearSlot(std::deque<StorageSlot>::iterator slot) {
-  return;
-}
 
 void Storage::Draw(sf::RenderWindow& window) const {
   window.draw(GetSprite());

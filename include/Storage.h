@@ -11,8 +11,8 @@ const sf::Vector2f slotGap = {33, 33};
 class Storage : public RenderObject {
   sf::Vector2u storageSize;
   std::deque<StorageSlot> slots;
-  bool isShown = false;
   std::deque<StorageSlot>::iterator currEmptySlot;
+  bool isShown = false;
 
   StorageSlot* FindSlot(const ItemName& name);
   sf::Vector2f GetSlotPosition(uint8_t slotNum);
