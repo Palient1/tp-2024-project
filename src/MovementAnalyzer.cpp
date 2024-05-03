@@ -27,7 +27,6 @@ void MovementAnalyzer::Move(const sf::Vector2f& coordinates, float time) {
   if (coordinates.x == 0.f) { dx = Null; }
   if (newDX != Null) { this->MirrorX(newDX); }
 
-
   // Moves hero, camera and his inventory
   entity.sprite.move(coordinates.x * time, coordinates.y * time);
   camera.move(coordinates.x * time, coordinates.y * time);

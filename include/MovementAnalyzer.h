@@ -20,6 +20,8 @@ class MovementAnalyzer {
   Direction dy = Null;
 
   friend class MapInteraction;
+  friend class Collision;
+  friend class MapObjectInteraction;
 
 public:
     MovementAnalyzer(Entity& entity, sf::View& camera, Storage& inventory);
@@ -31,6 +33,5 @@ public:
     void ResetY() { dy = Null; }
     void ResetX() { dx = Null; }
 };
-
 
 #endif //MAGICTORIO_MOVEMENTANALYER_H
