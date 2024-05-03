@@ -5,17 +5,17 @@
 #include "Entity.h"
 #include "MovementAnalyzer.h"
 #include <cmath>
+#include "Collision.h"
 
-class MapInteraction {
+class MapInteraction : public Collision {
   unsigned int currentTile;
-  sf::Vector2f fixEntityCoord;
-  const float preventMoveTermY = 2;
-  const float preventMoveTermX = 2;
 
-  bool isBlocked (MovementAnalyzer& moveA, const TileMap& map);
+  bool isBlocked (const TileMap& map);
 
 public:
-  void Update(MovementAnalyzer& moveA, const TileMap& map);
+  explicit MapInteraction(MovementAnalyzer& moveA) : Collision(moveA), currentTile() {}
+
+  void Update(const TileMap& map);
 };
 
 #endif //MAGICTORIO_MAPINTERACTION_H

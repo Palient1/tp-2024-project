@@ -2,8 +2,8 @@
 
 std::unordered_map<ItemName, uint8_t> hashItemsMaxAmount = {
         {ItemName::Null, 0},
-        {ItemName::Wood, 5},
-        {ItemName::IronOre, 2}
+        {ItemName::Wood, 64},
+        {ItemName::IronOre, 32}
 };
 
 // PRIVATE METHODS

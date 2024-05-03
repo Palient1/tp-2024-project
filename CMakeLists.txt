@@ -27,6 +27,10 @@ add_executable(
         src/Storage.cpp
         src/StorageSlot.cpp
         src/MapSamples.cpp
+        src/MapObject.cpp
+        src/AllMapObjects.cpp
+        src/Collision.cpp
+        src/MapObjectInteraction.cpp
 )
 
 target_include_directories(

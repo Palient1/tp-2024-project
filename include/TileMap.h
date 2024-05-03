@@ -19,6 +19,7 @@ class TileMap : public sf::Drawable, public sf::Transformable {
     void draw(sf::RenderTarget& target, sf::RenderStates states) const override;
 
     friend class MapInteraction;
+    friend class AllMapObjects;
 
 public:
     const sf::Vector2i& GetMapSize() const;

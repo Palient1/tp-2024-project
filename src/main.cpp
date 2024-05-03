@@ -2,6 +2,8 @@
 #include "../include/Animator.h"
 #include "../include/TileMap.h"
 #include "../include/Utils.h"
+#include "../include/AllMapObjects.h"
+#include "../include/MapObjectInteraction.h"
 #include "../include/Storage.h"
 #include <iostream>
 #include <unistd.h>
@@ -14,9 +16,6 @@ int main() {
 
   // Create the window
   sf::RenderWindow window;
-
-  // Display the list of all the video modes available for fullscreen
-
 
   // Create a window with the same pixel depth as the desktop
 
@@ -69,17 +68,11 @@ int main() {
                     sf::IntRect(0,0, 203, 137),
                     topLeftCoord + sf::Vector2f(-170, 92));
 
-  RenderObject tree1("Tree1.png", sf::IntRect(0, 0, 32, 64), topLeftCoord + sf::Vector2f(50, 80));
-  RenderObject tree2("Tree2.png", sf::IntRect(0, 0, 32, 64), topLeftCoord + sf::Vector2f(200, 200));
-  RenderObject tree3("Tree1.png", sf::IntRect(0, 0, 32, 64), topLeftCoord + sf::Vector2f(370, 150));
-
-  RenderObject ironOre1("IronOre1.png", sf::IntRect(0,0, 32, 32), topLeftCoord + sf::Vector2f(80, 100));
-  RenderObject ironOre2("IronOre2.png", sf::IntRect(0,0, 64, 64), topLeftCoord + sf::Vector2f(240, 70));
 
   // Creates hero
   Entity hero;
-  MapInteraction heroMapI;
   MovementAnalyzer heroMoveA(hero, camera, inventory);
+  MapInteraction heroMapI(heroMoveA);
   bool isRunning = false;
   if (!hero.SetTexture("HeroMovement.png")) {
     return -1;
@@ -98,6 +91,11 @@ int main() {
   TileMap map;
   if (!map.load("mainTiles.png", 31, 18, barrier))
     return -1;
+
+  AllMapObjects allMapObjects(map);
+
+  Collision collision(heroMoveA);
+  MapObjectInteraction mapObjectInteraction(heroMoveA, allMapObjects);
 
 
   // Game loop
@@ -129,11 +127,10 @@ int main() {
     window.clear();
     window.draw(map);
     window.draw(hero.GetSprite());
-    window.draw(tree1.GetSprite());
-    window.draw(tree2.GetSprite());
-    window.draw(tree3.GetSprite());
-    window.draw(ironOre1.GetSprite());
-    window.draw(ironOre2.GetSprite());
+
+    allMapObjects.Draw(window);
+    mapObjectInteraction.Update();
+
     if (inventory.IsShown()) {
       inventory.Draw(window);
     }
