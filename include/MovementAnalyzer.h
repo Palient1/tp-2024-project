@@ -16,8 +16,9 @@ class MovementAnalyzer {
   sf::View& camera;
   Storage& inventory;
 
-  Direction dx = Right;
-  Direction dy = Null;
+  //Direction dx = Right;
+  //Direction dy = Null;
+  sf::Vector2i direction;
 
   friend class MapInteraction;
   friend class Collision;
@@ -26,12 +27,12 @@ class MovementAnalyzer {
 public:
     MovementAnalyzer(Entity& entity, sf::View& camera, Storage& inventory);
 
-    void MirrorX(Direction newDX);
-    void Move(const sf::Vector2f& coordinates, float time);
+    void MirrorX(const int& newDX);
+    void Move(const sf::Vector2i& coordinates, float time);
     void SetPosition(const sf::Vector2f& coordinates);
     void SetOrigin(const sf::Vector2f& coordinates);
-    void ResetY() { dy = Null; }
-    void ResetX() { dx = Null; }
+    void ResetY() { direction.y = 0; }
+    void ResetX() { direction.x = 0; }
 };
 
 #endif //MAGICTORIO_MOVEMENTANALYER_H

@@ -39,10 +39,10 @@ AllMapObjects::AllMapObjects(const TileMap& map) : mapObjects(), occupiedTiles()
 
   mapObjects.emplace_back("IronOre1.png", sf::IntRect(0, 0, 32, 32),
                           coord1,
-                          sf::FloatRect(coord1.x + 7.5f, coord1.y - 15, 15.f, 15.f), IronOre);
+                          sf::FloatRect(coord1.x + 5.f, coord1.y - 20, 21.f, 18.f), IronOre);
   mapObjects.emplace_back("Tree1.png", sf::IntRect(0, 0, 32, 64),
                           coord2,
-                          sf::FloatRect(coord2.x + 6, coord2.y - 200, 10.f, 10.f), Tree);
+                          sf::FloatRect(coord2.x + 6, coord2.y - 25, 20.f, 13.f), Tree);
 }
 
 // PUBLIC METHODS

@@ -63,22 +63,22 @@ void HandleMovement(MovementAnalyzer& moveA, bool& isRunning, const float& time,
 
   if (sf::Keyboard::isKeyPressed(sf::Keyboard::A)) {
     isRunning = true;
-    moveA.Move({-1.f, 0.f}, time);
+    moveA.Move({-1, 0}, time);
     mapI.Update(map);
   }
   if (sf::Keyboard::isKeyPressed(sf::Keyboard::D)) {
     isRunning = true;
-    moveA.Move({1.f, 0.f}, time);
+    moveA.Move({1, 0}, time);
     mapI.Update(map);
   }
   if (sf::Keyboard::isKeyPressed(sf::Keyboard::W)) {
     isRunning = true;
-    moveA.Move({0.f, -0.7f}, time);
+    moveA.Move({0, -1}, time);
     mapI.Update(map);
   }
   if (sf::Keyboard::isKeyPressed(sf::Keyboard::S)) {
     isRunning = true;
-    moveA.Move({0.f, 0.7f}, time);
+    moveA.Move({0, 1}, time);
     mapI.Update(map);
   }
 }
