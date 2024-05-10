@@ -7,7 +7,7 @@ StorageSlot::StorageSlot(const ItemName& itemName, const uint8_t& amount, const 
   textAmount.setFont(font);
   textAmount.setString(std::to_string(amount));
   textAmount.scale(0.3f, 0.3f);
-  textAmount.setPosition(coordinates.x + 23, coordinates.y - 11);
+  textAmount.setPosition(coordinates.x + 20, coordinates.y - 11);
 }
 
 StorageSlot::StorageSlot(const StorageSlot& slot, const uint8_t& amount) :

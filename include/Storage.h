@@ -3,10 +3,12 @@
 #define MAGICTORIO_INVENTORY_H
 #include "StorageSlot.h"
 #include "RenderObject.h"
+#include "MapObject.h"
 #include <deque>
 
 const sf::Vector2f storageHUDGap= {4, 4};
 const sf::Vector2f slotGap = {33, 33};
+extern std::unordered_map<ObjectType, ItemName> hashObjectTypeName;
 
 class Storage : public RenderObject {
   sf::Vector2u storageSize;

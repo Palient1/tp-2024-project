@@ -3,7 +3,6 @@
 // PRIVATE METHODS
 
 bool MapObjectInteraction::IsBlocked() {
-  sf::FloatRect x = moveA.entity.GetSprite().getGlobalBounds();
   for (const auto& mapObject : allMapObjects.mapObjects) {
     if (mapObject.GetBorder().intersects(moveA.entity.GetSprite().getGlobalBounds())) {
       HandleBlock();

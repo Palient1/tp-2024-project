@@ -1,15 +1,12 @@
 #include "AllMapObjects.h"
 
- std::set<uint16_t> allowedTilesNumber = {24, 25};
-
+std::set<uint16_t> allowedTilesNumber = {23, 24, 25, 26};
 
 // PRIVATE METHODS
 
-sf::Vector2f AllMapObjects::GetRandomTileCoordinates() {
-  sf::Vector2f result;
+sf::Vector3f AllMapObjects::GetRandomTileCoordinates() {
+  sf::Vector3f result;
   uint16_t index = GetRandomMapIndex();
-
-  int x = map.level[index];
 
   // Checks if generated tile number is allowed and not occupied
   if ((occupiedTiles.find(index) != occupiedTiles.end()) ||
@@ -18,8 +15,9 @@ sf::Vector2f AllMapObjects::GetRandomTileCoordinates() {
     return result;
   }
 
-  result = sf::Vector2f(tileSize.x * (index % map.mapSize.x),
-                        tileSize.y * (index / map.mapSize.x + 1));
+  result = sf::Vector3f(tileSize.x * (index % map.mapSize.x),
+                        tileSize.y * (index / map.mapSize.x + 1),
+                        index);
   occupiedTiles.insert(index);
 
   return result;
@@ -31,18 +29,30 @@ uint16_t AllMapObjects::GetRandomMapIndex() {
   return dist(rd);
 }
 
+void AllMapObjects::Revive(MapObject& object) {
+  occupiedTiles.erase(object.tileIndex);
+  sf::Vector3f newCoord = GetRandomTileCoordinates();
+  object.sprite.setScale(1, 1);
+  object.sprite.setPosition(newCoord.x, newCoord.y);
+  object.SetBorderCoordinates(sf::Vector2f(newCoord.x, newCoord.y));
+  object.tileIndex = newCoord.z;
+  object.health = hashMapObjectHealth[object.objectType];
+}
+
 // CONSTRUCTOR
 
 AllMapObjects::AllMapObjects(const TileMap& map) : mapObjects(), occupiedTiles(), map(map) {
-  sf::Vector2f coord1 = GetRandomTileCoordinates();
-  sf::Vector2f coord2 = GetRandomTileCoordinates();
+  sf::Vector3f coord1 = GetRandomTileCoordinates();
+  sf::Vector3f coord2 = GetRandomTileCoordinates();
 
   mapObjects.emplace_back("IronOre1.png", sf::IntRect(0, 0, 32, 32),
-                          coord1,
-                          sf::FloatRect(coord1.x + 5.f, coord1.y - 20, 21.f, 18.f), IronOre);
+                          sf::Vector2f(coord1.x, coord1.y),
+                          hashBordersRect[IronOre] + sf::Vector2f(coord1.x, coord1.y),
+                          IronOre, coord1.z);
   mapObjects.emplace_back("Tree1.png", sf::IntRect(0, 0, 32, 64),
-                          coord2,
-                          sf::FloatRect(coord2.x + 6, coord2.y - 25, 20.f, 13.f), Tree);
+                          sf::Vector2f(coord2.x, coord2.y),
+                          hashBordersRect[Tree] + sf::Vector2f(coord2.x, coord2.y),
+                          Tree, coord2.z);
 }
 
 // PUBLIC METHODS
@@ -50,5 +60,13 @@ AllMapObjects::AllMapObjects(const TileMap& map) : mapObjects(), occupiedTiles()
 void AllMapObjects::Draw(sf::RenderWindow& window) {
   for (const auto& object : mapObjects) {
     window.draw(object.GetSprite());
+  }
+}
+
+void AllMapObjects::Update() {
+  for (MapObject& object : mapObjects) {
+    if (object.health == 0) {
+      Revive(object);
+    }
   }
 }

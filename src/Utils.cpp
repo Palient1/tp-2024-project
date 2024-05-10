@@ -14,18 +14,43 @@ void HandleEventsBeforeGame(sf::Event& event, sf::RenderWindow& window, bool& pl
   if (event.type == sf::Event::Closed) {
     window.close();
   }
-  if (sf::Mouse::isButtonPressed(sf::Mouse::Left) &&
-      sf::Mouse::getPosition().x >= 639 && sf::Mouse::getPosition().x <= 1281 &&
-      sf::Mouse::getPosition().y >= 618 && sf::Mouse::getPosition().y <= 740) {
+  if (event.type == sf::Event::KeyReleased && event.key.code == sf::Keyboard::Escape) {
+    window.close();
+  }
+  if (event.type == sf::Event::MouseButtonPressed && event.mouseButton.button == sf::Mouse::Left &&
+      button.GetSprite().getGlobalBounds().contains(sf::Mouse::getPosition(window).x,
+                                                    sf::Mouse::getPosition(window).y)) {
     playPressed = true;
   }
 }
 
+bool BorderContainsCursor(const MapObject& obj, const sf::RenderWindow& window, const sf::View& view) {
+  sf::Vector2i coord = sf::Mouse::getPosition();
+  sf::Vector2f viewport = window.mapPixelToCoords(coord, view) - sf::Vector2f(0, 10);
+  return obj.GetSprite().getGlobalBounds().contains(viewport.x, viewport.y);
+}
+
 void HandleEvents(sf::Event& event, MovementAnalyzer& moveA, bool& isRunning,
-                  sf::RenderWindow& window, Storage& storage) {
+                  sf::RenderWindow& window, Storage& storage, AllMapObjects& allMapObjects,
+                  sf::View& view) {
   if (event.type == sf::Event::Closed) {
     window.close();
   }
+  if (event.type == sf::Event::KeyReleased && event.key.code == sf::Keyboard::Escape) {
+    window.close();
+  }
+
+  // MAP OBJECTS
+
+  if (event.type == sf::Event::MouseButtonPressed && event.mouseButton.button == sf::Mouse::Left) {
+     for (auto& obj : allMapObjects.mapObjects) {
+       if (BorderContainsCursor(obj, window, view)) {
+         obj.Damage(1);
+         storage.AddItem(hashObjectTypeName[obj.GetObjectType()], 1);
+         allMapObjects.Update();
+       }
+     }
+    }
 
   // INVENTORY
   if (event.type == sf::Event::KeyPressed && event.key.code == sf::Keyboard::E) {
@@ -56,7 +81,6 @@ void HandleEvents(sf::Event& event, MovementAnalyzer& moveA, bool& isRunning,
     moveA.ResetY();
   }
 }
-
 
 void HandleMovement(MovementAnalyzer& moveA, bool& isRunning, const float& time,
                     MapInteraction& mapI, const TileMap& map) {

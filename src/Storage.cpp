@@ -6,6 +6,11 @@ std::unordered_map<ItemName, uint8_t> hashItemsMaxAmount = {
         {ItemName::IronOre, 32}
 };
 
+std::unordered_map<ObjectType, ItemName> hashObjectTypeName = {
+    {ObjectType::Tree, ItemName::Wood},
+    {ObjectType::IronOre, ItemName::IronOre}
+};
+
 // PRIVATE METHODS
 
 StorageSlot* Storage::FindAnySlot(const ItemName& name) {
