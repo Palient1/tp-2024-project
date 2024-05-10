@@ -41,4 +41,4 @@ target_include_directories(
 
 file(COPY textures DESTINATION ${CMAKE_BINARY_DIR})
 
-target_link_libraries(Magictorio PUBLIC sfml-graphics sfml-audio sfml-system sfml-window  )
+target_link_libraries(Magictorio PUBLIC sfml-graphics sfml-system sfml-window)

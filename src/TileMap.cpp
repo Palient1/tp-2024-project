@@ -19,7 +19,7 @@ bool TileMap::load(const sf::String& textureName, uint16_t width, uint16_t heigh
   mapSize = {width, height};
 
   // Load the texture
-  if (!tilesTexture.loadFromFile("textures/" + textureName))
+  if (!tilesTexture.loadFromFile("textures/Textures/" + textureName))
     return false;
 
   // Resize the vertex array to fit the level size

@@ -21,7 +21,7 @@ Barrier::Barrier() {
 // PUBLIC METHODS
 
 bool Barrier::SetTexture() {
-  if (!texture.loadFromFile("textures/Barrier.png")) {
+  if (!texture.loadFromFile("textures/Textures/Barrier.png")) {
     return false;
   }
   return true;

@@ -19,7 +19,7 @@ void Animator::SwitchAnimation(Animation* animation, Entity& entity) {
   if (currentAnimation == animation) {
     return;
   }
-  entity.texture.loadFromFile("textures/" + animation->textureName);
+  entity.texture.loadFromFile("textures/Textures/" + animation->textureName);
   entity.sprite.setTexture(entity.texture);
 
   // If previous animation != animation then resets timer

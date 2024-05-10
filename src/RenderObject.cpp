@@ -3,7 +3,7 @@
 RenderObject::RenderObject(const sf::String& textureName, const sf::IntRect& objectSize,
                            const sf::Vector2f& coordinates) : objectSize(objectSize) {
 
-  texture.loadFromFile("textures/" + textureName);
+  texture.loadFromFile("textures/Textures/" + textureName);
   sprite.setTexture(texture);
   sprite.setTextureRect(objectSize);
   sprite.setOrigin(0, objectSize.height);

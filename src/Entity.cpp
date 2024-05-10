@@ -7,7 +7,7 @@
 // PUBLIC METHODS
 
 bool Entity::SetTexture(const sf::String& textureName) {
-  if (!texture.loadFromFile("textures/" + textureName)) {
+  if (!texture.loadFromFile("textures/Textures/" + textureName)) {
     return false;
   }
   sprite.setTexture(texture);

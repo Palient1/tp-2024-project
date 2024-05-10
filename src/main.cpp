@@ -77,7 +77,7 @@ int main() {
 
   // Creates the map
   TileMap map;
-  if (!map.load("mainTiles.png", 37, 18, barrier))
+  if (!map.load("mainTiles.png", 41, 27, barrier))
     return -1;
 
   AllMapObjects allMapObjects(map);
