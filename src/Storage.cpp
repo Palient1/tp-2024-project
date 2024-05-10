@@ -13,15 +13,6 @@ std::unordered_map<ObjectType, ItemName> hashObjectTypeName = {
 
 // PRIVATE METHODS
 
-StorageSlot* Storage::FindAnySlot(const ItemName& name) {
-  for (auto it = slots.begin(); it != slots.end(); ++it) {
-    if (it->item.name == name) {
-      return &*it;
-    }
-  }
-  return nullptr;
-}
-
 StorageSlot* Storage::FindNotFullSlot(const ItemName& name) {
   for (auto it = slots.begin(); it != slots.end(); ++it) {
     if (it->item.name == name) {
@@ -40,15 +31,6 @@ sf::Vector2f Storage::GetSlotPosition(uint8_t slotNum) {
              GetSprite().getLocalBounds().height + 1;
   return result;
 }
-
-void Storage::SetSlot(const ItemName& itemName, const uint16_t& amount, std::deque<StorageSlot>::iterator slot) {
-
-}
-
-void Storage::ClearSlot(std::deque<StorageSlot>::iterator slot) {
-  return;
-}
-
 
 // CONSTRUCTOR
 

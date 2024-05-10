@@ -12,8 +12,6 @@ class Barrier : public sf::Drawable, public sf::Transformable {
 
     void draw(sf::RenderTarget& target, sf::RenderStates states) const override;
 
-    friend class MapIntegration;
-
 public:
     Barrier();
 

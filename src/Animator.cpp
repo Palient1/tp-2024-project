@@ -1,5 +1,4 @@
 #include <utility>
-
 #include "../include/Animator.h"
 
 // PRIVATE METHODS
@@ -10,7 +9,6 @@ Animation* Animator::FindAnimation(const AnimationName nameToFind) {
       return &*it;
     }
   }
-
   return nullptr;
 }
 
@@ -32,7 +30,6 @@ void Animator::SwitchAnimation(Animation* animation, Entity& entity) {
 
 Animator::Animator(std::list<Animation> animations) : currentAnimation(nullptr),
                                                       animations(std::move(animations)) {};
-
 
 // PUBLIC METHODS
 
@@ -63,6 +60,5 @@ void Animator::Update(sf::Time const& dt, Entity& entity) {
       currentFrame = numFrames - 1;
     }
   }
-
   entity.sprite.setTextureRect(currentAnimation->frames[currentFrame]);
 }

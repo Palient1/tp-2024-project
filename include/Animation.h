@@ -1,7 +1,6 @@
 #pragma once
 #ifndef MAGICTORIO_ANIMATION_H
 #define MAGICTORIO_ANIMATION_H
-#include "AnimationName.h"
 #include <SFML/Graphics.hpp>
 
 enum class AnimationName {

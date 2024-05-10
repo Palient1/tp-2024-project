@@ -1,7 +1,5 @@
 #include "../include/TileMap.h"
 
-
-
 // PRIVATE METHODS
 
 void TileMap::draw(sf::RenderTarget& target, sf::RenderStates states) const {
@@ -9,7 +7,6 @@ void TileMap::draw(sf::RenderTarget& target, sf::RenderStates states) const {
   states.texture = &tilesTexture;
   target.draw(vertices, states);
 }
-
 
 // PUBLIC METHODS
 
@@ -63,10 +60,6 @@ bool TileMap::load(const sf::String& textureName, uint16_t width, uint16_t heigh
       triangles[4].texCoords = sf::Vector2f((tu + 1) * tileSize.x, tv * tileSize.y);
       triangles[5].texCoords = sf::Vector2f((tu + 1) * tileSize.x, (tv + 1) * tileSize.y);
     }
-
-  //for (int i = 0; i < 434; ++i) {
-  //  level.push_back(mapSamples["defaultMap"][i].asInt());
-  //}
 
   return true;
 }

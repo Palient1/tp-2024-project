@@ -1,6 +1,6 @@
 #include "../include/Barrier.h"
 
-std::vector<uint8_t> bannedTiles = {14, 15, 16, 17, 18, 19, 20, 21, 22, 27, 28, 29, 30};
+std::vector<uint8_t> bannedTiles = {14, 15, 16, 17, 18, 19, 20, 21, 22, 27, 28, 29, 30, 44};
 
 // PRIVATE METHODS
 
@@ -9,7 +9,6 @@ void Barrier::draw(sf::RenderTarget& target, sf::RenderStates states) const {
   states.texture = &texture;
   target.draw(vertices, states);
 }
-
 
 // CONSTRUCTOR
 
@@ -32,7 +31,6 @@ void Barrier::LoadVertices(sf::Vector2u tileSize, uint16_t tileCoordinateX, uint
   size_t oldVerticesAmount = vertices.getVertexCount();
   vertices.resize(oldVerticesAmount + 6);
   sf::Vertex* triangles = &vertices[oldVerticesAmount];
-
 
   // Set 6 vertices of two triangles
   triangles[0].position = sf::Vector2f(tileCoordinateX * tileSize.x, tileCoordinateY * tileSize.y);

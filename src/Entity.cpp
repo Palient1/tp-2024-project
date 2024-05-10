@@ -1,9 +1,5 @@
 #include "../include/Entity.h"
 
-
-// CONSTRUCTOR
-
-
 // PUBLIC METHODS
 
 bool Entity::SetTexture(const sf::String& textureName) {

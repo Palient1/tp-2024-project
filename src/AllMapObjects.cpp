@@ -44,6 +44,8 @@ void AllMapObjects::Revive(MapObject& object) {
 AllMapObjects::AllMapObjects(const TileMap& map) : mapObjects(), occupiedTiles(), map(map) {
   sf::Vector3f coord1 = GetRandomTileCoordinates();
   sf::Vector3f coord2 = GetRandomTileCoordinates();
+  sf::Vector3f coord3 = GetRandomTileCoordinates();
+  sf::Vector3f coord4 = GetRandomTileCoordinates();
 
   mapObjects.emplace_back("IronOre1.png", sf::IntRect(0, 0, 32, 32),
                           sf::Vector2f(coord1.x, coord1.y),
@@ -53,6 +55,14 @@ AllMapObjects::AllMapObjects(const TileMap& map) : mapObjects(), occupiedTiles()
                           sf::Vector2f(coord2.x, coord2.y),
                           hashBordersRect[Tree] + sf::Vector2f(coord2.x, coord2.y),
                           Tree, coord2.z);
+  mapObjects.emplace_back("IronOre1.png", sf::IntRect(0, 0, 32, 32),
+                          sf::Vector2f(coord3.x, coord3.y),
+                          hashBordersRect[IronOre] + sf::Vector2f(coord3.x, coord3.y),
+                          IronOre, coord3.z);
+  mapObjects.emplace_back("Tree2.png", sf::IntRect(0, 0, 32, 64),
+                          sf::Vector2f(coord4.x, coord4.y),
+                          hashBordersRect[Tree] + sf::Vector2f(coord4.x, coord4.y),
+                          Tree, coord4.z);
 }
 
 // PUBLIC METHODS

@@ -9,6 +9,9 @@
 #include "Storage.h"
 #include <list>
 
+
+// NOT FINISHED
+
 extern std::list<Animation> allAnimations;
 extern sf::Vector2f heroSize;
 

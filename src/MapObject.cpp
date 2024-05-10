@@ -10,15 +10,9 @@ std::unordered_map<ObjectType, sf::FloatRect> hashBordersRect = {
     {Tree, sf::FloatRect(6, -25, 20, 13)}
 };
 
-//void Move(sf::FloatRect& rect, const sf::Vector2f& coord) {
-//  rect.top += coord.y;
-//  rect.left += coord.x;
-//}
-
 sf::FloatRect operator+(const sf::FloatRect& rect, const sf::Vector2f& v) {
   return {rect.left + v.x, rect.top + v.y, rect.width, rect.height};
 }
-
 
 // PRIVATE METHODS
 
@@ -46,6 +40,6 @@ void MapObject::SetCoordinates(const sf::Vector2f& coordinates) {
 
 void MapObject::Damage(const uint16_t& damage) {
   sprite.scale(0.9, 0.9);
-  SetCoordinates(sprite.getPosition() + sf::Vector2f(1, 0));
+  SetCoordinates(sprite.getPosition() + sf::Vector2f(1.5, -1));
   health -= damage;
 }

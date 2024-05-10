@@ -6,10 +6,6 @@ std::unordered_map<ItemName, sf::IntRect> hashItemsCoordinates = {
         {ItemName::IronOre, sf::IntRect(60, 0, 30, 30)}
 };
 
-
-
-
-
 // CONSTRUCTORS
 
 Item::Item(const ItemName& itemName) : name(itemName), textureCoordinates(hashItemsCoordinates[name]),
@@ -32,7 +28,6 @@ Item& Item::operator=(const Item& item) {
   sprite.setTextureRect(item.objectSize);
   return *this;
 }
-
 
 ItemName Item::GetName() const { return name; }
 

@@ -13,24 +13,24 @@ FetchContent_MakeAvailable(SFML)
 
 add_executable(
         Magictorio
+        src/AllMapObjects.cpp
         src/Animation.cpp
         src/Animator.cpp
         src/Barrier.cpp
+        src/Collision.cpp
         src/Entity.cpp
         src/Item.cpp
-        src/TileMap.cpp
-        src/Utils.cpp
-        src/main.cpp
         src/MapInteraction.cpp
+        src/MapObject.cpp
+        src/MapObjectInteraction.cpp
+        src/MapSamples.cpp
         src/MovementAnalyzer.cpp
         src/RenderObject.cpp
         src/Storage.cpp
         src/StorageSlot.cpp
-        src/MapSamples.cpp
-        src/MapObject.cpp
-        src/AllMapObjects.cpp
-        src/Collision.cpp
-        src/MapObjectInteraction.cpp
+        src/TileMap.cpp
+        src/Utils.cpp
+        src/main.cpp
 )
 
 target_include_directories(

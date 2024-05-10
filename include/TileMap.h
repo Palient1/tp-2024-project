@@ -7,8 +7,6 @@
 
 const sf::Vector2u tileSize = {32, 32};
 
-// Tiles set
-
 class TileMap : public sf::Drawable, public sf::Transformable {
     sf::VertexArray vertices;
     sf::Texture tilesTexture;

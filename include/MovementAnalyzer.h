@@ -3,21 +3,10 @@
 #include "Entity.h"
 #include "Storage.h"
 
-enum Direction {
-    Null,
-    Up,
-    Down,
-    Right,
-    Left
-};
-
 class MovementAnalyzer {
   Entity& entity;
   sf::View& camera;
   Storage& inventory;
-
-  //Direction dx = Right;
-  //Direction dy = Null;
   sf::Vector2i direction;
 
   friend class MapInteraction;

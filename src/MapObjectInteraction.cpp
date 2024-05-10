@@ -20,5 +20,3 @@ void MapObjectInteraction::Update() {
     moveA.camera.setCenter(fixEntityCoord.x, fixEntityCoord.y);
   }
 }
-
-

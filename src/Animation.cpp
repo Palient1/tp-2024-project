@@ -1,5 +1,5 @@
 #include "../include/Animation.h"
-#include <stdint.h>
+#include <cstdint>
 
 // CONSTRUCTOR
 

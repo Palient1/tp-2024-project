@@ -5,24 +5,14 @@
 #include "../include/AllMapObjects.h"
 #include "../include/MapObjectInteraction.h"
 
-const sf::Vector2f topLeftCoord = {352, 160};
+const sf::Vector2f topLeftCoord = {288, 160};
 
 int main() {
-
-  //sf::VideoMode desktop = sf::VideoMode::getFullscreenModes()[4];
-
   // Create the window
   sf::RenderWindow window;
-  //auto s = sf::Style::Fullscreen;
-
-  // Create a window with the same pixel depth as the desktop
-
-  //window.create(sf::VideoMode(desktop.width, desktop.height,
-  //                            desktop.bitsPerPixel), "Magictorio");
   window.create(sf::VideoMode(1920, 1080), "Magictorio", 0);
   window.setFramerateLimit(60);
   sf::View camera;
-
   camera.reset(sf::FloatRect(0,0, 1920, 1080));
 
   RenderObject background("Background.png", sf::IntRect(0, 0, 1920, 1080), sf::Vector2f(0,1080));
@@ -44,7 +34,6 @@ int main() {
   }
 
   camera.reset(sf::FloatRect(0,0, 576, 324));
-  //camera.reset(sf::FloatRect(0,0, 1920, 1080));
 
   // Time variables
   sf::Clock clock;
@@ -84,7 +73,8 @@ int main() {
 
   Collision collision(heroMoveA);
   MapObjectInteraction mapObjectInteraction(heroMoveA, allMapObjects);
-
+  RenderObject house("House.png", sf::IntRect(0, 0, 96, 96),
+                     sf::Vector2f(384, 505));
 
   // Game loop
   while (window.isOpen()) {
@@ -110,7 +100,6 @@ int main() {
     }
 
     heroAnim.Update(sfTime, hero);
-    //allMapObjects.Update();
     mapObjectInteraction.Update();
 
     // draw the map
@@ -118,10 +107,11 @@ int main() {
     window.draw(map);
     window.draw(hero.GetSprite());
     allMapObjects.Draw(window);
+    window.draw(house.GetSprite());
+
     if (inventory.IsShown()) {
       inventory.Draw(window);
     }
-    //window.draw(test_text);
     window.setView(camera);
     window.display();
   }

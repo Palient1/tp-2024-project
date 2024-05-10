@@ -5,7 +5,6 @@ sf::Vector2f heroSize = sf::Vector2f(16, 16);
 std::list<Animation> allAnimations;
 
 void SetInitialPosition(MovementAnalyzer& moveA, const sf::Vector2f& topLeftCoord) {
-  //entity.GetSprite().setPosition(110 + topLeftCoord.x, 140 + topLeftCoord.y);
   moveA.SetPosition(topLeftCoord + sf::Vector2f(110, 110));
   moveA.SetOrigin(sf::Vector2f(heroSize.x / 2, heroSize.y / 2));
 }
@@ -55,12 +54,6 @@ void HandleEvents(sf::Event& event, MovementAnalyzer& moveA, bool& isRunning,
   // INVENTORY
   if (event.type == sf::Event::KeyPressed && event.key.code == sf::Keyboard::E) {
     storage.ChangeVisibility();
-  }
-  if (event.type == sf::Event::KeyPressed && event.key.code == sf::Keyboard::I) {
-    storage.AddItem(ItemName::IronOre, 1);
-  }
-  if (event.type == sf::Event::KeyPressed && event.key.code == sf::Keyboard::L) {
-    storage.AddItem(ItemName::Wood, 1);
   }
 
   // HERO MOVEMENT

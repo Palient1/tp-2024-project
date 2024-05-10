@@ -12,7 +12,6 @@ class Entity {
   friend class Animator;
   friend class MapInteraction;
   friend class MovementAnalyzer;
-  friend void SetInitialPosition(Entity& entity);
 
 public:
     Entity() : texture(), sprite() {}

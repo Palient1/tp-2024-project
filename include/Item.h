@@ -1,7 +1,5 @@
-#pragma one
 #ifndef MAGICTORIO_ITEM_H
 #define MAGICTORIO_ITEM_H
-#include "ItemName.h"
 #include "RenderObject.h"
 #include <SFML/Graphics.hpp>
 #include <unordered_map>

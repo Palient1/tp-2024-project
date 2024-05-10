@@ -1,6 +1,8 @@
 #include "../include/Utils.h"
 #include <iostream>
 
+// NOT FINISHED
+
 sf::Vector2f heroSize = sf::Vector2f(16, 16);
 std::list<Animation> allAnimations;
 
